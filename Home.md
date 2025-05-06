@@ -1,1 +1,3 @@
-Welcome to the backend wiki!
+서비스 소개와 우리가 어떻게 개발하고자 했는지 간단하게 
+- 노션 링크 
+- 사진 등 
