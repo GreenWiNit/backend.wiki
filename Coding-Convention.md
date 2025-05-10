@@ -48,6 +48,7 @@ src/main/java/...
 ```
 
 ### 프로젝트 구조 - Test
+```
 src/test/
 ├── unit/
 │   ├── challenge/
@@ -57,6 +58,7 @@ src/test/
 │   └── ...
 └── acceptance/
     └── ...
+```
 
 ## Code Convention
 
