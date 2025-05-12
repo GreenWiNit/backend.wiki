@@ -1,4 +1,5 @@
-### 프로젝트 구조 - Product
+## 프로젝트 구조 
+### Product
 ```
 src/main/java/...
 ├── domain/
@@ -42,7 +43,7 @@ src/main/java/...
         └── ...
 ```
 
-### 프로젝트 구조 - Test
+### Test
 ```
 src/test/
 ├── unit/
