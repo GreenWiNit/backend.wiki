@@ -5,5 +5,3 @@
 #### Web App
 #### API Server 
 #### DB Server 
-
-## Data Architecture 
