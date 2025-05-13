@@ -1,5 +1,8 @@
-## 프로젝트 구조 
-### Product
+## 개발 방법론 
+- 개발을 할 때 이 페이지에 와서 내 코드가 정책에 맞는지 예, 이 디렉토리에 클래스 만드는게 맞는지, 이름은 제대로 작성했는지 확인하고 할 수 있게끔 작성되어야함 
+
+### 시나리오 작성 
+### 프로젝트 구조 - Product
 ```
 src/main/java/...
 ├── domain/
@@ -19,7 +22,6 @@ src/main/java/...
 │
 ├── global/
 │   ├── config/
-│   │   ├── SecurityConfig.java
 │   │   ├── WebConfig.java
 │   │   └── ...
 │   ├── error/
@@ -31,19 +33,20 @@ src/main/java/...
 │       └── ...
 │
 └── infra/
-    ├── s3/
-    │   ├── S3Adapter.java
+    ├── storage/
+    │   ├── S3Client.java
     │   ├── S3Config.java
     │   └── ...
     ├── mail/
-    │   ├── EmailAdapter.java
+    │   ├── EmailSender.java
     │   └── ...
     └── security/
-        ├── JwtAdapter.java
+        ├── JwtProvider.java
+        ├── SecurityConfig.java
         └── ...
 ```
 
-### Test
+### 프로젝트 구조 - Test
 ```
 src/test/
 ├── unit/
@@ -77,7 +80,7 @@ src/test/
   * if 로 표현이 되지 않는다면 하나의 메서드가 여러 책임을 가지고 있는지 의심해봐요.
   * switch도 마찬가지입니다.
 3. 모든 원시 값과 문자열을 포장한다.
-  * 비즈니스 로직에 따라 VO로 적용합니다.
+  * 비즈니스 로직에 따라 VO로 적용합니다.  
 ~~4. 일급 컬렉션을 쓴다.~~
   * Entity to Domain 이 아니므로 적용하지 않습니다.
 5. 한 줄에 점을 하나만 찍는다.
@@ -86,7 +89,7 @@ src/test/
 6. 줄여 쓰지 않는다.
   * 의도가 명확하도록 네이밍 컨벤션에도 강조 되어 있습니다! 
 7. 모든 엔티티를 작게 유지한다.  
-  * 객체는 객체의 역할을 서비스는 객체를 이용한 작업을 하도록 합시다!
+  * 객체는 객체의 역할을 서비스는 객체를 이용한 작업을 하도록 합시다!  
 ~~8. 3개 이상의 인스턴스 변수를 가진 클래스를 쓰지 않는다.~~
   * Entity to Domain 이 아니므로 적용하지 않습니다.
 9. getter/setter/프로퍼티 참조를 사용하지 않는다.
@@ -94,6 +97,11 @@ src/test/
   * 단순 setter -> updateUserName("nickname");
   * 외부에서 비즈니스 처리를 위해 getter가 필요하다면, 객체의 책임이 아닌지 의심해봐요!
 
+## 예외
+
+API 스펙이 정해져야 할듯.
+
+## 트랜잭션
 
 ## 로그 정책 
 
@@ -115,16 +123,55 @@ src/test/
 [%X{traceId:-}] - 분산 추적 ID (마이크로서비스 간 요청 흐름 추적, '-'는 ID가 없을 때의 기본값)
 ```
 
-## 예외
+## swagger
+- 윤정님 주도로? 
 
-## 에러
-
-## Swagger
-
-
-## API 명세
+## api 명세
 - 큰 가이드 라인 아래에 각 모듈별 담당자 작성 
 
-## 테스트
+## Test 
+
+테스트는 기본적으로 BDD 형식을 지킨다.
+```
+void test() {
+    // given
+    // when
+    // then
+}
+```
+
+상황에 따라 적절히 구성해도 된다.
+```
+void test() {
+   // when
+   // then
+   // when & then
+}
+```
+
+테스트 명은 BDD의 의도가 명확히 드러나야한다.
+```
+void givenExistingUserIdWhenExistsCheckingThenReturnTrue() {
+    // given
+    Long userId = 1L;
+
+    // when
+    boolean result = userValidator.exsitsUserId(1L);
+
+    // then
+    Assertions.assertThat(result).isTrue();
+}
+```
+
+테스트 명은 의도만 명확히 들어난다면, 한글로 해도 상관 없다.
+```
+void 존재하는_userId로_존재하는지_검증하면_true를_반환한다() {}
+```
+
+테스트 명이 영어 일 경우 @DisplayName을 통해 번역의 어려움을 덜어준다.
+```
+@DisplayName("존재하는 userId로 존재하는지 검증하면 true를 반환한다.")
+void given...() {}
+```
 
 ## 모니터링
