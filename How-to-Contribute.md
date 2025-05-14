@@ -1,7 +1,7 @@
 ## Branch Strategy
 ![image](https://github.com/user-attachments/assets/fd16d4a7-7ac6-49c4-819b-1e30803511e1)
 
-빠른 기간 내 개발이 목표이므로 MVP 기간 동안 Github Flow로 진행한다.
+빠른 기간 내 개발이 목표이므로 MVP 기간 동안 Github Flow로 진행한다. [관련 링크](https://velog.io/@gmlstjq123/Git-Flow-VS-Github-Flow)
 
 ### Branch Type
 |타입|설명|
@@ -9,10 +9,14 @@
 |main|제품 배포, 공통 작업 (template, github actions, ...)|
 |feat|기능 개발, 리팩터링, 성능 개선 작업|
 |fix|버그 수정 작업|
+|release|배포대상 `feat` 가 모이는 브랜치|
 
 ### Branch Format
-`branch-type/#issue-id`
+`branch-type/#issue-id`    
+`release/#yyyymmdd`
 
+### Work Flow 
+![Image](https://github.com/user-attachments/assets/513cd68e-fce3-42f3-915a-467b74b66f61)
 ---
 
 ## Commit Strategy
@@ -88,3 +92,6 @@ $ git push origin feat/#1
 $ git branch -D feat/#1
 $ git push origin --delete feat/#1
 ```
+
+### ref
+- https://yozm.wishket.com/magazine/detail/1558/ (브랜치 전략 수
