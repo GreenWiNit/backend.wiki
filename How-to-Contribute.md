@@ -16,7 +16,7 @@
 `release/#yyyymmdd`
 
 ### Work Flow 
-![Image](https://github.com/user-attachments/assets/513cd68e-fce3-42f3-915a-467b74b66f61)
+![Image](https://github.com/user-attachments/assets/b2eb9964-855e-42b9-851e-d7feef6d420f)
 ---
 
 ## Commit Strategy
