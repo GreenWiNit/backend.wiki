@@ -9,14 +9,12 @@
 |main|제품 배포, 공통 작업 (template, github actions, ...)|
 |feat|기능 개발, 리팩터링, 성능 개선 작업|
 |fix|버그 수정 작업|
-|release|배포대상 `feat` 가 모이는 브랜치|
+
 
 ### Branch Format
 `branch-type/#issue-id`    
-`release/#yyyymmdd`
 
-### Work Flow 
-![Image](https://github.com/user-attachments/assets/b2eb9964-855e-42b9-851e-d7feef6d420f)
+
 ---
 
 ## Commit Strategy
