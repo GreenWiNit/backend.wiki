@@ -124,7 +124,7 @@ API 스펙이 정해져야 할듯.
 ```
 
 ## swagger
-- [Swagger 가이드라인 페이지 연결](https://round-throat-587.notion.site/Swagger-1fd1eb2dd4d18070afe2dff3957381c0)
+- [Swagger 가이드라인 페이지 연결](https://plain-silverfish-c4f.notion.site/Swagger-1fd93f8afe5e80c29682dd7772dd1821?pvs=4)
 
 ## api 명세
 - 큰 가이드 라인 현정님 잡고 -> 아래에 각 모듈별 담당자 작성 
