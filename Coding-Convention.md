@@ -133,6 +133,29 @@ src/test/java/com/example/
 
 - [API 명세 페이지 연결](https://www.notion.so/API-1f993f8afe5e80e482a7e1637896db37?pvs=4)
 
+
+- __우리는 글로벌 템플릿을 사용함__: `global/api/ApiTemplate`
+- __성공 응답 JSON 예시__
+
+```json
+{
+  "success": true,
+  "message": "OK",
+  "result": { /* 도메인별 payload */ }
+}
+```
+
+- __에러 응답__: `global/error/GlobalExceptionHandler`가 `ExceptionResponse`/`DetailedExceptionResponse` 기반으로 반환.
+- __권장 헤더__
+  - `Content-Type: application/json; charset=UTF-8`
+  - `Accept: application/json`
+
+### API 버저닝 & 폐기 정책
+
+- __버전 경로__: `/api/v1/...`
+- __마이그레이션__: 신규 버전 배포 후 구버전은 일정 기간 유지. 폐기 시 Swagger에 `deprecated` 표기 및 공지.
+
+
 ## Test
 
 - __기본 BDD 포맷__
@@ -180,24 +203,6 @@ void 존재하는_userId로_존재하는지_검증하면_true를_반환한다() 
 - 예외는 도메인/애플리케이션 계층에서 의미 있는 커스텀 예외로 표현한다.
 - 글로벌 처리: `global/error/GlobalExceptionHandler`에서 공통 포맷(`ErrorResponse`)으로 변환.
 - API 스펙(에러 코드/메시지/필드 오류)은 별도 합의 문서에 따르며, Swagger 문서화와 동기화한다.
-
-## API 템플릿 (Response Envelope)
-
-- __우리는 글로벌 템플릿을 사용함__: `global/api/ApiTemplate`
-- __성공 응답 JSON 예시__
-
-```json
-{
-  "success": true,
-  "message": "OK",
-  "result": { /* 도메인별 payload */ }
-}
-```
-
-- __에러 응답__: `global/error/GlobalExceptionHandler`가 `ExceptionResponse`/`DetailedExceptionResponse` 기반으로 반환.
-- __권장 헤더__
-  - `Content-Type: application/json; charset=UTF-8`
-  - `Accept: application/json`
 
 ## 페이징 & 정렬 규약
 
@@ -248,10 +253,4 @@ void 존재하는_userId로_존재하는지_검증하면_true를_반환한다() 
 ```
 
   - `CursorTemplate.from(list, size, cursorExtractor)` 사용 시: list를 `size + 1`개 로딩하여 nextCursor 계산 후 한 개 제거하여 반환하는 패턴을 따른다.
-
-
-## API 버저닝 & 폐기 정책
-
-- __버전 경로__: `/api/v1/...`
-- __마이그레이션__: 신규 버전 배포 후 구버전은 일정 기간 유지. 폐기 시 Swagger에 `deprecated` 표기 및 공지.
 
