@@ -94,7 +94,7 @@ src/test/java/com/example/
   - 대상: 스프링 빈 조합, 트랜잭션, JPA, AOP, 보안, 메시징/스토리지 등 실제 흐름 검증.
   - 환경: `@SpringBootTest`(+ `@AutoConfigureMockMvc`), `@Testcontainers`와 `org.testcontainers:postgresql`, `localstack` 사용.
   - 데이터: 마이그레이션/seed 반영 후 시나리오 검증. 가능하면 테스트 간 독립성 보장.
-  - 네이밍: `FeatureNameIT` (접미사 `IT`).
+  - 네이밍: `FeatureNameTest` (접미사 `Test`).
   - 위치: `src/test/java/com/example/integration/...`
 
 - __수락 테스트 (선택)__
